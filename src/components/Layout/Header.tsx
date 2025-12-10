@@ -28,7 +28,7 @@ export function Header() {
                     <div className="w-8 h-8 bg-gradient-to-br from-red-600 to-red-700 rounded-md flex items-center justify-center shadow-lg shadow-red-900/20">
                         <span className="font-bold text-white text-lg">N</span>
                     </div>
-                    <span className="font-bold text-neutral-200 tracking-tight">NewsGen</span>
+                    <span className="font-bold text-neutral-200 tracking-tight">뉴스젠</span>
                 </div>
 
                 <div className="w-px h-6 bg-neutral-800" />
