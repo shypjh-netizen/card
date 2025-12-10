@@ -24,10 +24,10 @@ export function CanvasPanel() {
                             <ImageIcon className="text-neutral-700 w-8 h-8" />
                         </div>
                     </div>
-                    <h3 className="text-lg font-medium text-neutral-400 mb-2">No Cards Generated</h3>
+                    <h3 className="text-lg font-medium text-neutral-400 mb-2">생성된 카드뉴스가 없습니다</h3>
                     <p className="text-sm text-neutral-500">
-                        Set your options in the left panel and start generating.<br />
-                        Your result will appear here.
+                        좌측 패널에서 설정을 마치고 생성을 시작하세요.<br />
+                        결과물이 이 곳에 표시됩니다.
                     </p>
                 </div>
             </div>
@@ -75,20 +75,20 @@ export function CanvasPanel() {
                                 {scene.status === 'generating' ? (
                                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-neutral-900/50 backdrop-blur-sm gap-2">
                                         <Loader2 className="w-5 h-5 text-red-500 animate-spin" />
-                                        <span className="text-[10px] text-neutral-500 uppercase tracking-widest">Processing</span>
+                                        <span className="text-[10px] text-neutral-500 uppercase tracking-widest">생성 중</span>
                                     </div>
                                 ) : scene.status === 'error' ? (
                                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-neutral-900/80 gap-3 p-4 text-center z-20">
                                         <div className="flex flex-col items-center gap-1">
                                             <AlertCircle className="w-6 h-6 text-red-500" />
-                                            <span className="text-xs text-red-400">{scene.errorMessage || "Generation Failed"}</span>
+                                            <span className="text-xs text-red-400">{scene.errorMessage || "생성 실패"}</span>
                                         </div>
                                         <button
                                             onClick={(e) => handleRetry(e, scene.id)}
                                             className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white text-xs rounded-md shadow-lg transition-colors flex items-center gap-1"
                                         >
                                             <RotateCw className="w-3 h-3" />
-                                            Retry
+                                            재시도
                                         </button>
                                     </div>
                                 ) : scene.imageUrl ? (
@@ -103,10 +103,10 @@ export function CanvasPanel() {
                             {/* Text Preview */}
                             <div className="space-y-1">
                                 <h3 className={`text-sm font-bold line-clamp-1 ${scene.title ? 'text-neutral-200' : 'text-neutral-600 italic'}`}>
-                                    {scene.title || 'Untitled Scene'}
+                                    {scene.title || '제목 없음'}
                                 </h3>
                                 <p className={`text-xs line-clamp-2 ${scene.body ? 'text-neutral-400' : 'text-neutral-600 italic'}`}>
-                                    {scene.body || 'Content waiting for generation...'}
+                                    {scene.body || '내용 생성 대기 중...'}
                                 </p>
                             </div>
                         </div>

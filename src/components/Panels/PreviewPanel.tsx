@@ -11,8 +11,8 @@ export function PreviewPanel() {
                 <div className="w-12 h-12 bg-neutral-800 rounded-full flex items-center justify-center mb-4 text-neutral-600">
                     <Download className="w-5 h-5" />
                 </div>
-                <p className="text-sm text-neutral-400 font-medium">Select a scene to download</p>
-                <p className="text-xs text-neutral-600 mt-2">Click on any card in the center grid to view details and export.</p>
+                <p className="text-sm text-neutral-400 font-medium">다운로드할 장면을 선택하세요</p>
+                <p className="text-xs text-neutral-600 mt-2">중앙 그리드의 카드를 클릭하여 상세 정보 확인 및 내보내기가 가능합니다.</p>
             </div>
         );
     }
@@ -34,7 +34,7 @@ export function PreviewPanel() {
                     <span className="flex items-center justify-center w-5 h-5 rounded-full bg-red-600/10 text-red-500 text-xs font-bold ring-1 ring-red-600/20">
                         {selectedScene.order}
                     </span>
-                    <h2 className="text-sm font-semibold text-neutral-300">Scene Details</h2>
+                    <h2 className="text-sm font-semibold text-neutral-300">장면 상세</h2>
                 </div>
             </div>
 
@@ -47,17 +47,17 @@ export function PreviewPanel() {
                         ) : selectedScene.status === 'generating' ? (
                             <div className="flex flex-col items-center gap-2">
                                 <div className="w-6 h-6 border-2 border-red-600 border-t-transparent rounded-full animate-spin"></div>
-                                <span className="text-xs text-neutral-500">Generating...</span>
+                                <span className="text-xs text-neutral-500">생성 중...</span>
                             </div>
                         ) : selectedScene.status === 'error' ? (
                             <div className="flex flex-col items-center gap-2 text-red-500">
                                 <AlertCircle className="w-6 h-6" />
-                                <span className="text-xs">Generation Failed</span>
+                                <span className="text-xs">생성 실패</span>
                             </div>
                         ) : (
                             <div className="flex flex-col items-center gap-2 text-neutral-700">
                                 <ImageIcon className="w-8 h-8" />
-                                <span className="text-xs">No Image</span>
+                                <span className="text-xs">이미지 없음</span>
                             </div>
                         )}
 
@@ -67,7 +67,7 @@ export function PreviewPanel() {
                                 <button
                                     onClick={handleRegenerateImage}
                                     className="p-2 bg-neutral-800 text-neutral-200 rounded-lg hover:bg-neutral-700 hover:text-white transition-colors"
-                                    title="Regenerate Image"
+                                    title="이미지 재생성"
                                 >
                                     <RefreshCw className="w-4 h-4" />
                                 </button>
@@ -82,14 +82,14 @@ export function PreviewPanel() {
                             className="bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-neutral-200 py-2 rounded-md text-xs font-medium transition-colors border border-neutral-700 flex items-center justify-center gap-2 disabled:opacity-50"
                         >
                             <RefreshCw className={`w-3 h-3 ${selectedScene.status === 'generating' ? 'animate-spin' : ''}`} />
-                            Regenerate
+                            재생성
                         </button>
                         <button
                             onClick={handleDownload}
                             className="bg-red-600 hover:bg-red-700 text-white py-2 rounded-md text-xs font-bold transition-colors shadow-lg shadow-red-900/20 flex items-center justify-center gap-2"
                         >
                             <Download className="w-3 h-3" />
-                            Download
+                            다운로드
                         </button>
                     </div>
                 </div>
@@ -97,32 +97,32 @@ export function PreviewPanel() {
                 {/* Fields */}
                 <div className="space-y-4">
                     <div className="space-y-1">
-                        <label className="text-xs font-medium text-neutral-400">Title</label>
+                        <label className="text-xs font-medium text-neutral-400">제목</label>
                         <input
                             className="w-full bg-neutral-800 border border-neutral-700 rounded-md px-3 py-2 text-sm text-neutral-200 focus:outline-none focus:border-red-500 placeholder-neutral-600"
                             value={selectedScene.title || ''}
                             readOnly
-                            placeholder="Start generating to see content..."
+                            placeholder="생성 시 표시됩니다..."
                         />
                     </div>
 
                     <div className="space-y-1">
                         <div className="flex justify-between items-center">
-                            <label className="text-xs font-medium text-neutral-400">Body</label>
-                            <span className="text-[10px] text-neutral-600">{selectedScene.body?.length || 0} chars</span>
+                            <label className="text-xs font-medium text-neutral-400">본문</label>
+                            <span className="text-[10px] text-neutral-600">{selectedScene.body?.length || 0} 자</span>
                         </div>
                         <textarea
                             className="w-full bg-neutral-800 border border-neutral-700 rounded-md px-3 py-2 text-sm text-neutral-200 focus:outline-none focus:border-red-500 min-h-[100px] resize-none placeholder-neutral-600"
                             value={selectedScene.body || ''}
                             readOnly
-                            placeholder="Content will appear here..."
+                            placeholder="내용이 이 곳에 표시됩니다..."
                         />
                     </div>
 
                     <div className="space-y-1">
-                        <label className="text-xs font-medium text-neutral-400">Image Prompt</label>
+                        <label className="text-xs font-medium text-neutral-400">이미지 프롬프트</label>
                         <div className="w-full bg-neutral-800 border border-neutral-700 rounded-md px-3 py-2 text-xs text-neutral-400 min-h-[60px] relative group break-words">
-                            {selectedScene.imagePrompt || <span className="text-neutral-600 italic">No prompt generated</span>}
+                            {selectedScene.imagePrompt || <span className="text-neutral-600 italic">생성된 프롬프트 없음</span>}
                             {selectedScene.imagePrompt && (
                                 <button className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-neutral-700 rounded bg-neutral-800 border border-neutral-600">
                                     <Copy className="w-3 h-3" />

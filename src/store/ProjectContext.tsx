@@ -90,7 +90,7 @@ export function ProjectProvider({ children }: { children: React.ReactNode }) {
     }, []);
 
     const resetProject = useCallback(() => {
-        if (window.confirm('All progress will be lost. Reset project?')) {
+        if (window.confirm('모든 진행 상황이 삭제됩니다. 프로젝트를 초기화하시겠습니까?')) {
             const newProject = createDefaultProject();
             setProject(newProject);
             storage.clearProject();

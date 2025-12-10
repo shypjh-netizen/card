@@ -15,7 +15,7 @@ export function Header() {
             await downloadAllScenes(project);
         } catch (e) {
             console.error(e);
-            alert("Download failed");
+            alert("다운로드에 실패했습니다.");
         } finally {
             setIsExporting(false);
         }
@@ -65,10 +65,10 @@ export function Header() {
 
                 <div className="w-px h-6 bg-neutral-800 mx-1" />
 
-                <button disabled className="p-2 text-neutral-600 cursor-not-allowed" title="Manual (Coming Soon)">
+                <button disabled className="p-2 text-neutral-600 cursor-not-allowed" title="수동 모드 (준비중)">
                     <LayoutTemplate className="w-4 h-4" />
                 </button>
-                <button disabled className="p-2 text-neutral-600 cursor-not-allowed" title="AI Settings (Coming Soon)">
+                <button disabled className="p-2 text-neutral-600 cursor-not-allowed" title="AI 설정 (준비중)">
                     <Layers className="w-4 h-4" />
                 </button>
 
@@ -78,7 +78,7 @@ export function Header() {
                     className="flex items-center gap-2 bg-neutral-100 hover:bg-white text-neutral-900 disabled:bg-neutral-800 disabled:text-neutral-600 px-3 py-1.5 rounded-md text-sm font-bold transition-colors"
                 >
                     {isExporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                    <span>{isExporting ? 'Exporting...' : 'Download All'}</span>
+                    <span>{isExporting ? '내보내는 중...' : '전체 다운로드'}</span>
                 </button>
             </div>
         </header>

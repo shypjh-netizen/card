@@ -14,7 +14,7 @@ export function InputPanel() {
 
     const handleFullGenerate = async () => {
         if (!project.inputText.trim()) {
-            alert("Please enter some text content first.");
+            alert("콘텐츠 내용을 먼저 입력해주세요.");
             return;
         }
 
@@ -41,7 +41,7 @@ export function InputPanel() {
 
         } catch (e) {
             console.error("Full generation failed", e);
-            alert("Generation failed. Check console.");
+            alert("생성에 실패했습니다. 콘솔을 확인해주세요.");
         } finally {
             setIsGenerating(false);
         }
@@ -51,13 +51,13 @@ export function InputPanel() {
         <div className="flex flex-col h-full bg-neutral-900 border-r border-neutral-800 w-80 flex-shrink-0">
             {/* Reset Header */}
             <div className="p-4 border-b border-neutral-800 flex justify-between items-center bg-neutral-900/50">
-                <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider">Project Panel</span>
+                <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider">프로젝트 패널</span>
                 <button
                     onClick={resetProject}
                     className="text-xs flex items-center gap-1 text-neutral-500 hover:text-red-500 transition-colors"
                 >
                     <RotateCcw className="w-3 h-3" />
-                    Reset
+                    초기화
                 </button>
             </div>
 
@@ -65,7 +65,7 @@ export function InputPanel() {
                 {/* Section 1: Content Input */}
                 <div className="p-4 border-b border-neutral-800">
                     <div className="flex items-center justify-between mb-2">
-                        <h2 className="text-sm font-semibold text-neutral-200">1. Content</h2>
+                        <h2 className="text-sm font-semibold text-neutral-200">1. 콘텐츠 입력</h2>
                         <button className="text-neutral-500 hover:text-neutral-300">
                             <Maximize2 className="w-3 h-3" />
                         </button>
@@ -73,24 +73,24 @@ export function InputPanel() {
                     <div className="relative">
                         <textarea
                             className="w-full h-32 bg-neutral-800 border border-neutral-700 rounded-lg p-3 text-sm text-neutral-200 placeholder-neutral-500 resize-none focus:ring-1 focus:ring-red-500 focus:border-red-500 focus:outline-none transition-all"
-                            placeholder="Enter your topic or full text here (e.g. news article, blog post)..."
+                            placeholder="주제나 전체 텍스트를 입력하세요 (예: 뉴스 기사, 블로그 포스트, 홍보 문구 등)..."
                             value={project.inputText}
                             onChange={(e) => updateInputText(e.target.value)}
                         />
                         <div className="absolute bottom-2 right-3 text-xs text-neutral-500">
-                            {project.inputText.length} chars
+                            {project.inputText.length} 자
                         </div>
                     </div>
                 </div>
 
                 {/* Section 2: Generation Settings */}
                 <div className="p-4">
-                    <h2 className="text-sm font-semibold text-neutral-200 mb-4">2. Settings</h2>
+                    <h2 className="text-sm font-semibold text-neutral-200 mb-4">2. 생성 설정</h2>
 
                     <div className="space-y-4">
                         {/* Scene Count */}
                         <div className="space-y-1">
-                            <label className="text-xs font-medium text-neutral-400">Scene Count</label>
+                            <label className="text-xs font-medium text-neutral-400">장면 수</label>
                             <input
                                 type="number"
                                 min={1}
@@ -103,48 +103,48 @@ export function InputPanel() {
 
                         {/* Ratio */}
                         <div className="space-y-1">
-                            <label className="text-xs font-medium text-neutral-400">Aspect Ratio</label>
+                            <label className="text-xs font-medium text-neutral-400">비율</label>
                             <select
                                 className="w-full bg-neutral-800 border border-neutral-700 rounded-md px-3 py-2 text-sm text-neutral-200 focus:outline-none focus:border-red-500"
                                 value={project.settings.ratio}
                                 onChange={(e) => handleSettingChange('ratio', e.target.value as any)}
                             >
-                                <option value="1:1">1:1 (Square)</option>
-                                <option value="4:5">4:5 (Instagram)</option>
-                                <option value="16:9">16:9 (Youtube)</option>
+                                <option value="1:1">1:1 (정방형)</option>
+                                <option value="4:5">4:5 (인스타그램)</option>
+                                <option value="16:9">16:9 (유튜브)</option>
                             </select>
                         </div>
 
                         {/* Resolution */}
                         <div className="space-y-1">
-                            <label className="text-xs font-medium text-neutral-400">Resolution</label>
+                            <label className="text-xs font-medium text-neutral-400">해상도</label>
                             <select
                                 className="w-full bg-neutral-800 border border-neutral-700 rounded-md px-3 py-2 text-sm text-neutral-200 focus:outline-none focus:border-red-500"
                                 value={project.settings.resolution}
                                 onChange={(e) => handleSettingChange('resolution', e.target.value as any)}
                             >
-                                <option value="1K">1K (Standard)</option>
-                                <option value="2K">2K (High)</option>
+                                <option value="1K">1K (표준)</option>
+                                <option value="2K">2K (고화질)</option>
                             </select>
                         </div>
 
                         {/* Art Style */}
                         <div className="space-y-1">
-                            <label className="text-xs font-medium text-neutral-400">Art Style</label>
+                            <label className="text-xs font-medium text-neutral-400">아트 스타일</label>
                             <select
                                 className="w-full bg-neutral-800 border border-neutral-700 rounded-md px-3 py-2 text-sm text-neutral-200 focus:outline-none focus:border-red-500"
                                 value={project.settings.artStyle}
                                 onChange={(e) => handleSettingChange('artStyle', e.target.value as any)}
                             >
-                                <option value="modern_minimal">Modern Minimal</option>
-                                <option value="neutral_poster">Neutral Poster</option>
-                                <option value="soft_gradient">Soft Gradient</option>
+                                <option value="modern_minimal">모던 미니멀</option>
+                                <option value="neutral_poster">뉴트럴 포스터</option>
+                                <option value="soft_gradient">소프트 그래디언트</option>
                             </select>
                         </div>
 
                         {/* Generation Mode */}
                         <div className="flex items-center justify-between p-3 bg-neutral-800/50 rounded-lg border border-neutral-800">
-                            <span className="text-xs font-medium text-neutral-400">Sequential Mode</span>
+                            <span className="text-xs font-medium text-neutral-400">순차 생성 모드</span>
                             <div className="relative inline-flex items-center cursor-pointer">
                                 <input
                                     type="checkbox"
@@ -167,7 +167,7 @@ export function InputPanel() {
                     className="w-full bg-red-600 hover:bg-red-700 text-white disabled:bg-neutral-800 disabled:text-neutral-500 py-3 rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-red-900/20 active:scale-[0.98]"
                 >
                     {isGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Wand2 className="w-4 h-4" />}
-                    <span>{isGenerating ? 'Generating...' : 'Generate All Scenes'}</span>
+                    <span>{isGenerating ? '생성 중...' : '모든 장면 생성하기'}</span>
                 </button>
             </div>
         </div>
